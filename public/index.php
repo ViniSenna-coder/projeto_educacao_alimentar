@@ -42,7 +42,7 @@
 
             <ul class="navbar-nav mx-auto">
                 <li class="nav-item"><a class="nav-link active" href="#">Início</a></li>
-                <li class="nav-item"><a class="nav-link" href="#classificacao">Alimentos</a></li>
+                <li class="nav-item"><a class="nav-link" href="classificacao.php">Alimentos</a></li>
                 <li class="nav-item"><a class="nav-link" href="#conteudos">Educação</a></li>
                 <li class="nav-item"><a class="nav-link" href="#novidades">Novidades</a></li>
             </ul>
@@ -81,7 +81,7 @@
                 </p>
 
                 <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="#classificacao" class="btn btn-primary-custom btn-lg">
+                    <a href="classificacao.php" class="btn btn-primary-custom btn-lg">
                         Explorar alimentos
                         <i class="bi bi-arrow-up-right"></i>
                     </a>
