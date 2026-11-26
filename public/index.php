@@ -43,7 +43,7 @@
             <ul class="navbar-nav mx-auto">
                 <li class="nav-item"><a class="nav-link active" href="#">Início</a></li>
                 <li class="nav-item"><a class="nav-link" href="classificacao.php">Alimentos</a></li>
-                <li class="nav-item"><a class="nav-link" href="#conteudos">Educação</a></li>
+                <li class="nav-item"><a class="nav-link" href="educacao.php">Educação</a></li>
                 <li class="nav-item"><a class="nav-link" href="#novidades">Novidades</a></li>
             </ul>
 
@@ -86,7 +86,7 @@
                         <i class="bi bi-arrow-up-right"></i>
                     </a>
 
-                    <a href="#conteudos" class="btn btn-outline-custom btn-lg">
+                    <a href="educacao.php" class="btn btn-outline-custom btn-lg">
                         Conhecer a plataforma
                     </a>
                 </div>

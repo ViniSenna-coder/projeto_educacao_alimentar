@@ -44,7 +44,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php#conteudos">Educação</a>
+                    <a class="nav-link" href="educacao.php">Educação</a>
                 </li>
 
                 <li class="nav-item">
