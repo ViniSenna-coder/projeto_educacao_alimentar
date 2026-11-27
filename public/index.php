@@ -44,7 +44,7 @@
                 <li class="nav-item"><a class="nav-link active" href="#">Início</a></li>
                 <li class="nav-item"><a class="nav-link" href="classificacao.php">Alimentos</a></li>
                 <li class="nav-item"><a class="nav-link" href="educacao.php">Educação</a></li>
-                <li class="nav-item"><a class="nav-link" href="#novidades">Novidades</a></li>
+                <li class="nav-item"><a class="nav-link" href="novidade.php">Novidades</a></li>
             </ul>
 
             <div class="d-flex gap-2">

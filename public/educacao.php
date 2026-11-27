@@ -61,7 +61,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php#novidades">Novidades</a>
+                        <a class="nav-link" href="novidade.php">Novidades</a>
                     </li>
 
                 </ul>
