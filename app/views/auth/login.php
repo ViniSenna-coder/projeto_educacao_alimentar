@@ -108,6 +108,18 @@
                     </p>
                 </div>
 
+                <?php if (!empty($mensagem)): ?>
+    <div class="alert alert-danger" role="alert">
+        <?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php endif; ?>
+
+<?php if (isset($_GET['cadastro']) && $_GET['cadastro'] === 'sucesso'): ?>
+    <div class="alert alert-success" role="alert">
+        Cadastro realizado com sucesso! Faça seu login.
+    </div>
+<?php endif; ?>
+
                 <form method="POST" action="" class="auth-form">
 
                     <div class="mb-4">
