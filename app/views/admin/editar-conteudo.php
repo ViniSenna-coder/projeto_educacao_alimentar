@@ -53,7 +53,7 @@
 
             </ul>
 
-            <a href="login.php" class="btn btn-login">
+            <a href="logout.php" class="btn btn-login">
                 Sair <i class="bi bi-box-arrow-right"></i>
             </a>
 
