@@ -128,7 +128,7 @@
                 </div>
 
                 <span class="management-count" id="quantidadeConteudos">
-                    3 publicações
+                    <?= count($conteudos) ?> publicação(ões)
                 </span>
 
             </div>
@@ -149,149 +149,133 @@
                         </tr>
                     </thead>
 
-                    <tbody id="listaConteudos">
+                   
+<tbody id="listaConteudos">
 
-                        <tr data-tipo="educativo" data-status="publicado">
-                            <td>
-                                <div class="management-content-name">
-                                    <div class="management-content-icon">
-                                        <i class="bi bi-book"></i>
-                                    </div>
+    <?php if (!empty($conteudos)): ?>
 
-                                    <div>
-                                        <strong>Alimentação saudável</strong>
-                                        <small>Introdução à educação alimentar</small>
-                                    </div>
-                                </div>
-                            </td>
+        <?php foreach ($conteudos as $conteudo): ?>
 
-                            <td>
-                                <span class="management-type">Educativo</span>
-                            </td>
+            <?php
+                $id = (int) $conteudo['id_conteudo'];
 
-                            <td>Alimentação</td>
+                $tipo = $conteudo['tipo'] ?? '';
+                $status = $conteudo['status'] ?? '';
 
-                            <td>
-                                <span class="management-status status-published">
-                                    Publicado
-                                </span>
-                            </td>
+                $tipos = [
+                    'educativo' => 'Educativo',
+                    'interativo' => 'Interativo',
+                    'novidade' => 'Novidade'
+                ];
 
-                            <td>--/--/----</td>
+                $icone = [
+                    'educativo' => 'bi-book',
+                    'interativo' => 'bi-controller',
+                    'novidade' => 'bi-megaphone'
+                ];
 
-                            <td>
-                                <div class="management-actions">
-                                    <a href="editar-conteudo.php?id=1"
-                                       class="management-action edit"
-                                       title="Editar">
-                                        <i class="bi bi-pencil-square"></i>
-                                    </a>
+                $titulo = $conteudo['titulo'] ?? '';
+                $descricao = $conteudo['descricao'] ?? '';
 
-                                    <button type="button"
-                                            class="management-action delete"
-                                            title="Excluir"
-                                            onclick="excluirDemonstracao(this)">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                $data = !empty($conteudo['data_publicacao'])
+                    ? date('d/m/Y', strtotime($conteudo['data_publicacao']))
+                    : '--/--/----';
+            ?>
 
+            <tr
+                data-tipo="<?= htmlspecialchars($tipo) ?>"
+                data-status="<?= htmlspecialchars($status) ?>">
 
-                        <tr data-tipo="interativo" data-status="rascunho">
-                            <td>
-                                <div class="management-content-name">
-                                    <div class="management-content-icon">
-                                        <i class="bi bi-controller"></i>
-                                    </div>
+                <td>
+                    <div class="management-content-name">
 
-                                    <div>
-                                        <strong>Conhecendo os alimentos</strong>
-                                        <small>Atividade de aprendizagem</small>
-                                    </div>
-                                </div>
-                            </td>
+                        <div class="management-content-icon">
+                            <i class="bi <?= $icone[$tipo] ?? 'bi-file-text' ?>"></i>
+                        </div>
 
-                            <td>
-                                <span class="management-type">Interativo</span>
-                            </td>
+                        <div>
+                            <strong>
+                                <?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?>
+                            </strong>
 
-                            <td>Alimentos</td>
+                            <small>
+                                <?= htmlspecialchars($descricao, ENT_QUOTES, 'UTF-8') ?>
+                            </small>
+                        </div>
 
-                            <td>
-                                <span class="management-status status-draft">
-                                    Rascunho
-                                </span>
-                            </td>
+                    </div>
+                </td>
 
-                            <td>--/--/----</td>
+                <td>
+                    <span class="management-type">
+                        <?= htmlspecialchars($tipos[$tipo] ?? $tipo, ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+                </td>
 
-                            <td>
-                                <div class="management-actions">
-                                    <a href="editar-conteudo.php?id=2"
-                                       class="management-action edit"
-                                       title="Editar">
-                                        <i class="bi bi-pencil-square"></i>
-                                    </a>
+                <td>—</td>
 
-                                    <button type="button"
-                                            class="management-action delete"
-                                            title="Excluir"
-                                            onclick="excluirDemonstracao(this)">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                <td>
+                    <?php if ($status === 'publicado'): ?>
 
+                        <span class="management-status status-published">
+                            Publicado
+                        </span>
 
-                        <tr data-tipo="novidade" data-status="publicado">
-                            <td>
-                                <div class="management-content-name">
-                                    <div class="management-content-icon">
-                                        <i class="bi bi-megaphone"></i>
-                                    </div>
+                    <?php else: ?>
 
-                                    <div>
-                                        <strong>Bem-vindo ao Raiz!</strong>
-                                        <small>Conheça as novidades da plataforma</small>
-                                    </div>
-                                </div>
-                            </td>
+                        <span class="management-status status-draft">
+                            Rascunho
+                        </span>
 
-                            <td>
-                                <span class="management-type">Novidade</span>
-                            </td>
+                    <?php endif; ?>
+                </td>
 
-                            <td>Geral</td>
+                <td><?= htmlspecialchars($data, ENT_QUOTES, 'UTF-8') ?></td>
 
-                            <td>
-                                <span class="management-status status-published">
-                                    Publicado
-                                </span>
-                            </td>
+                <td>
+                    <div class="management-actions">
 
-                            <td>--/--/----</td>
+                        <a
+                            href="editar-conteudo.php?id=<?= $id ?>"
+                            class="management-action edit"
+                            title="Editar">
 
-                            <td>
-                                <div class="management-actions">
-                                    <a href="editar-conteudo.php?id=3"
-                                       class="management-action edit"
-                                       title="Editar">
-                                        <i class="bi bi-pencil-square"></i>
-                                    </a>
+                            <i class="bi bi-pencil-square"></i>
 
-                                    <button type="button"
-                                            class="management-action delete"
-                                            title="Excluir"
-                                            onclick="excluirDemonstracao(this)">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                        </a>
 
-                    </tbody>
+                        <form
+                            method="POST"
+                            action="excluir-conteudo.php"
+                            onsubmit="return confirm('Tem certeza de que deseja excluir esta publicação? Esta ação não poderá ser desfeita.');">
+
+                            <input
+                                type="hidden"
+                                name="id_conteudo"
+                                value="<?= $id ?>">
+
+                            <button
+                                type="submit"
+                                class="management-action delete"
+                                title="Excluir">
+
+                                <i class="bi bi-trash3"></i>
+
+                            </button>
+
+                        </form>
+
+                    </div>
+                </td>
+
+            </tr>
+
+        <?php endforeach; ?>
+
+    <?php endif; ?>
+
+</tbody>
+
 
                 </table>
 
@@ -305,12 +289,7 @@
 
         </section>
 
-        <div class="management-demo-notice">
-            <i class="bi bi-info-circle"></i>
-            Esta listagem contém dados demonstrativos. A integração
-            com o banco de dados será realizada na etapa de backend.
-        </div>
-
+        
     </div>
 
 </main>
@@ -328,71 +307,57 @@
 <script src="js/main.js"></script>
 
 <script>
+    const pesquisa = document.getElementById('pesquisaConteudo');
+    const filtroTipo = document.getElementById('filtroTipo');
+    const filtroStatus = document.getElementById('filtroStatus');
 
-// Pesquisa e filtros demonstrativos
-const pesquisa = document.getElementById('pesquisaConteudo');
-const filtroTipo = document.getElementById('filtroTipo');
-const filtroStatus = document.getElementById('filtroStatus');
+    const linhas = document.querySelectorAll('#listaConteudos tr');
+    const mensagemVazia = document.getElementById('mensagemVazia');
+    const quantidade = document.getElementById('quantidadeConteudos');
 
-const linhas = document.querySelectorAll('#listaConteudos tr');
-const mensagemVazia = document.getElementById('mensagemVazia');
-const quantidade = document.getElementById('quantidadeConteudos');
+    function filtrarConteudos() {
 
-function filtrarConteudos() {
+        const termo = pesquisa.value.toLowerCase().trim();
+        const tipo = filtroTipo.value;
+        const status = filtroStatus.value;
 
-    const termo = pesquisa.value.toLowerCase().trim();
-    const tipo = filtroTipo.value;
-    const status = filtroStatus.value;
+        let encontrados = 0;
 
-    let encontrados = 0;
+        linhas.forEach(function(linha) {
 
-    linhas.forEach(function(linha) {
+            const elementoTitulo = linha.querySelector(
+                '.management-content-name strong'
+            );
 
-        const titulo = linha.querySelector(
-            '.management-content-name strong'
-        ).textContent.toLowerCase();
+            const titulo = elementoTitulo
+                ? elementoTitulo.textContent.toLowerCase()
+                : '';
 
-        const correspondeTitulo = titulo.includes(termo);
-        const correspondeTipo = !tipo || linha.dataset.tipo === tipo;
-        const correspondeStatus = !status || linha.dataset.status === status;
+            const correspondeTitulo = titulo.includes(termo);
+            const correspondeTipo = !tipo || linha.dataset.tipo === tipo;
+            const correspondeStatus = !status || linha.dataset.status === status;
 
-        const mostrar =
-            correspondeTitulo &&
-            correspondeTipo &&
-            correspondeStatus;
+            const mostrar =
+                correspondeTitulo &&
+                correspondeTipo &&
+                correspondeStatus;
 
-        linha.hidden = !mostrar;
+            linha.hidden = !mostrar;
 
-        if (mostrar) {
-            encontrados++;
-        }
+            if (mostrar) {
+                encontrados++;
+            }
+        });
 
-    });
+        quantidade.textContent = encontrados + ' publicação(ões)';
+        mensagemVazia.hidden = encontrados !== 0;
+    }
 
-    quantidade.textContent = encontrados + ' publicação(ões)';
-    mensagemVazia.hidden = encontrados !== 0;
+    pesquisa.addEventListener('input', filtrarConteudos);
+    filtroTipo.addEventListener('change', filtrarConteudos);
+    filtroStatus.addEventListener('change', filtrarConteudos);
 
-}
-
-pesquisa.addEventListener('input', filtrarConteudos);
-filtroTipo.addEventListener('change', filtrarConteudos);
-filtroStatus.addEventListener('change', filtrarConteudos);
-
-
-// Exclusão apenas demonstrativa
-function excluirDemonstracao(botao) {
-
-    const confirmado = confirm(
-        'Deseja remover esta publicação demonstrativa da tela?'
-    );
-
-    if (!confirmado) return;
-
-    botao.closest('tr').remove();
     filtrarConteudos();
-
-}
-
 </script>
 
 </body>

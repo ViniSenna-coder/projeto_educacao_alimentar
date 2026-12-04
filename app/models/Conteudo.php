@@ -17,37 +17,40 @@ class Conteudo
         }
     }
 
-    // CADASTRAR CONTEUDO
-    public function cadastrar(array $dados): bool
-    {
-        $sql = "INSERT INTO conteudos
-                (id_usuario, titulo, texto, tipo, descricao,
-                 dados_interativos, status)
-                VALUES
-                (:usuario, :titulo, :texto, :tipo, :descricao,
-                 :dados_interativos, :status)";
+ 
+// CADASTRAR CONTEUDO
+public function cadastrar(array $dados): bool
+{
+    $sql = "INSERT INTO conteudos
+            (id_usuario, titulo, texto, tipo, descricao,
+             dados_interativos, status, imagem)
+            VALUES
+            (:usuario, :titulo, :texto, :tipo, :descricao,
+             :dados_interativos, :status, :imagem)";
 
-        $stmt = $this->conexao->prepare($sql);
+    $stmt = $this->conexao->prepare($sql);
 
-        $dadosInterativos = $dados['dados_interativos'] ?? null;
+    $dadosInterativos = $dados['dados_interativos'] ?? null;
 
-        if (is_array($dadosInterativos)) {
-            $dadosInterativos = json_encode(
-                $dadosInterativos,
-                JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
-            );
-        }
-
-        return $stmt->execute([
-            ':usuario' => $dados['id_usuario'],
-            ':titulo' => $dados['titulo'],
-            ':texto' => $dados['texto'],
-            ':tipo' => $dados['tipo'],
-            ':descricao' => $dados['descricao'] ?? null,
-            ':dados_interativos' => $dadosInterativos,
-            ':status' => $dados['status'] ?? 'rascunho'
-        ]);
+    if (is_array($dadosInterativos)) {
+        $dadosInterativos = json_encode(
+            $dadosInterativos,
+            JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+        );
     }
+
+    return $stmt->execute([
+        ':usuario' => $dados['id_usuario'],
+        ':titulo' => $dados['titulo'],
+        ':texto' => $dados['texto'],
+        ':tipo' => $dados['tipo'],
+        ':descricao' => $dados['descricao'] ?? null,
+        ':dados_interativos' => $dadosInterativos,
+        ':status' => $dados['status'] ?? 'rascunho',
+        ':imagem' => $dados['imagem'] ?? null
+    ]);
+}
+
 
     // BUSCAR CONTEUDO PELO ID
     public function buscarPorId(int $id): array|false
@@ -124,6 +127,7 @@ class Conteudo
         return $stmt->fetchAll();
     }
 
+   
     // ATUALIZAR CONTEUDO
     public function atualizar(int $id, array $dados): bool
     {
@@ -133,7 +137,8 @@ class Conteudo
                     tipo = :tipo,
                     descricao = :descricao,
                     dados_interativos = :dados_interativos,
-                    status = :status
+                    status = :status,
+                    imagem = COALESCE(:imagem, imagem)
                 WHERE id_conteudo = :id";
 
         $dadosInterativos = $dados['dados_interativos'] ?? null;
@@ -154,9 +159,11 @@ class Conteudo
             ':descricao' => $dados['descricao'] ?? null,
             ':dados_interativos' => $dadosInterativos,
             ':status' => $dados['status'],
+            ':imagem' => $dados['imagem'] ?? null,
             ':id' => $id
         ]);
     }
+
 
     // EXCLUIR CONTEUDO
     public function excluir(int $id): bool

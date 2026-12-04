@@ -6,7 +6,7 @@ class Database {
     private $host = "localhost";
     private $dbname = "raiz_db";
     private $username = "root";
-    private $password = ""; //caso seu phpmyadmin tiver uma senha 
+    private $password = "vinicarol"; //caso seu phpmyadmin tiver uma senha 
 
     public function conectar() {
 

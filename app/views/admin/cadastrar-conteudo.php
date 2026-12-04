@@ -104,6 +104,12 @@
               enctype="multipart/form-data"
               id="formConteudo">
 
+               <?php if (!empty($erro)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <?= htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') ?>
+                    </div>
+               <?php endif; ?>
+
             <div class="row g-4">
 
                 <!-- COLUNA PRINCIPAL -->
@@ -192,7 +198,7 @@
                                 id="resumo"
                                 name="resumo"
                                 rows="3"
-                                maxlength="300"
+                                maxlength="255"
                                 placeholder="Apresente brevemente o assunto que será abordado..."
                                 required></textarea>
 
@@ -246,48 +252,6 @@
                     </section>
 
 
-                    <!-- CATEGORIA -->
-                    <section class="editor-panel">
-
-                        <div class="editor-panel-heading">
-
-                            <div class="editor-panel-icon">
-                                <i class="bi bi-tags"></i>
-                            </div>
-
-                            <div>
-                                <h2>Classificação do conteúdo</h2>
-                                <p>Organize a publicação de acordo com sua categoria.</p>
-                            </div>
-
-                        </div>
-
-                        <div class="editor-form-group">
-
-                            <label for="categoria_id">
-                                Categoria alimentar
-                            </label>
-
-                            <select
-                                class="form-select editor-control"
-                                id="categoria_id"
-                                name="categoria_id">
-
-                                <option value="" selected>
-                                    Selecione uma categoria
-                                </option>
-
-                            </select>
-
-                            <small>
-                                As categorias serão carregadas do banco de dados
-                                quando implementarmos a integração.
-                            </small>
-
-                        </div>
-
-                    </section>
-
                 </div>
 
 
@@ -310,19 +274,31 @@
 
                         </div>
 
-                        <div class="editor-image-preview" id="previewImagem">
+                       
+<div class="editor-image-preview" id="previewImagem">
 
-                            <div class="editor-image-placeholder">
-                                <i class="bi bi-cloud-arrow-up"></i>
+    <?php if (!empty($conteudo['imagem'])): ?>
 
-                                <strong>Adicione uma imagem</strong>
+        <img
+            src="<?= htmlspecialchars($conteudo['imagem'], ENT_QUOTES, 'UTF-8') ?>"
+            alt="Imagem atual da publicação">
 
-                                <span>
-                                    Selecione uma imagem do seu computador.
-                                </span>
-                            </div>
+    <?php else: ?>
 
-                        </div>
+        <div class="editor-image-placeholder">
+
+            <i class="bi bi-image"></i>
+
+            <strong>Nenhuma imagem cadastrada</strong>
+
+            <span>Selecione uma nova imagem para adicionar.</span>
+
+        </div>
+
+    <?php endif; ?>
+
+</div>
+
 
                         <label for="imagem" class="editor-upload-button">
                             <i class="bi bi-upload"></i>
@@ -366,21 +342,25 @@
                                 <span>*</span>
                             </label>
 
-                            <select
-                                class="form-select editor-control"
-                                id="status"
-                                name="status"
-                                required>
+                            
+                        <select
+                            class="form-select editor-control"
+                            id="status"
+                            name="status"
+                            required>
 
-                                <option value="rascunho">
-                                    Salvar como rascunho
-                                </option>
+                            <option value="rascunho"
+                                <?= $conteudo['status'] === 'rascunho' ? 'selected' : '' ?>>
+                                Rascunho
+                            </option>
 
-                                <option value="publicado">
-                                    Publicar conteúdo
-                                </option>
+                            <option value="publicado"
+                                <?= $conteudo['status'] === 'publicado' ? 'selected' : '' ?>>
+                                Publicado
+                            </option>
 
-                            </select>
+                        </select>
+
 
                         </div>
 

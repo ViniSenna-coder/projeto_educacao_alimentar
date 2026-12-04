@@ -1,4 +1,15 @@
 
+<?php
+
+require_once dirname(__DIR__) . '/app/models/Conteudo.php';
+
+$modelConteudo = new Conteudo();
+
+$conteudosEducativos = $modelConteudo->listarPorTipo('educativo');
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -357,6 +368,152 @@
 
     </section>
 
+
+<!-- CONTEÚDOS CADASTRADOS NO BANCO -->
+<section class="edu-dynamic-content section-space">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">
+                <i class="bi bi-journal-text"></i>
+                CONTEÚDOS PUBLICADOS
+            </span>
+
+            <h2>
+                Aprenda com nossos
+                <span>conteúdos educativos.</span>
+            </h2>
+
+            <p>
+                Confira os materiais publicados pela equipe Raiz.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <?php if (!empty($conteudosEducativos)): ?>
+
+                <?php foreach ($conteudosEducativos as $conteudo): ?>
+
+                    <div class="col-md-6 col-lg-4">
+
+                       <article class="edu-card h-100">
+
+    <?php if (!empty($conteudo['imagem'])): ?>
+
+        <div class="edu-card-image">
+
+            <img
+                src="<?= htmlspecialchars(
+                    $conteudo['imagem'],
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>"
+                alt="<?= htmlspecialchars(
+                    $conteudo['titulo'],
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>"
+                loading="lazy">
+
+        </div>
+
+    <?php endif; ?>
+
+                            <div class="edu-card-content">
+
+                                <span class="category-label">
+                                    CONTEÚDO EDUCATIVO
+                                </span>
+
+                                <h3>
+                                    <?= htmlspecialchars(
+                                        $conteudo['titulo'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </h3>
+
+                                <p>
+                                    <?= htmlspecialchars(
+                                        $conteudo['descricao'] ?? '',
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </p>
+
+                                <div class="mt-3">
+
+                                    <small class="text-secondary">
+                                        Publicado em:
+                                        <?= date(
+                                            'd/m/Y',
+                                            strtotime($conteudo['data_publicacao'])
+                                        ) ?>
+                                    </small>
+
+                                </div>
+
+                                <details class="mt-3">
+
+                                    <summary class="edu-card-link">
+                                        Ler conteúdo
+                                        <i class="bi bi-arrow-up-right"></i>
+                                    </summary>
+
+                                    <div class="mt-3">
+
+                                        <p>
+                                            <?= nl2br(htmlspecialchars(
+                                                $conteudo['texto'],
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            )) ?>
+                                        </p>
+
+                                    </div>
+
+                                </details>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            <?php else: ?>
+
+                <div class="col-12">
+
+                    <div class="text-center p-5">
+
+                        <i class="bi bi-journal-x fs-1"></i>
+
+                        <h3 class="mt-3">
+                            Nenhum conteúdo publicado ainda.
+                        </h3>
+
+                        <p>
+                            Em breve teremos novos materiais educativos
+                            disponíveis para você!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+
+    </div>
+
+</section>
 
     <!-- DICAS E ORIENTAÇÕES -->
     <section class="edu-tips section-space">

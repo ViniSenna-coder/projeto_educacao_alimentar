@@ -99,7 +99,16 @@
         </section>
 
 
-        <form id="formEditarConteudo">
+        <form
+            id="formEditarConteudo"
+            method="POST"
+            action="editar-conteudo.php"
+            enctype="multipart/form-data">
+
+            <input
+                type="hidden"
+                name="id_conteudo"
+                value="<?= (int) $conteudo['id_conteudo'] ?>">
 
             <div class="row g-4">
 
@@ -129,14 +138,30 @@
                                 Tipo de publicação <span>*</span>
                             </label>
 
-                            <select class="form-select editor-control"
-                                id="tipo_conteudo" required>
+                            
+                                <select
+                                    class="form-select editor-control"
+                                    id="tipo_conteudo"
+                                    name="tipo"
+                                    required>
 
-                                <option value="educativo">Conteúdo educativo</option>
-                                <option value="interativo">Conteúdo interativo</option>
-                                <option value="novidade">Novidade</option>
+                                    <option value="educativo"
+                                        <?= $conteudo['tipo'] === 'educativo' ? 'selected' : '' ?>>
+                                        Conteúdo educativo
+                                    </option>
 
-                            </select>
+                                    <option value="interativo"
+                                        <?= $conteudo['tipo'] === 'interativo' ? 'selected' : '' ?>>
+                                        Conteúdo interativo
+                                    </option>
+
+                                    <option value="novidade"
+                                        <?= $conteudo['tipo'] === 'novidade' ? 'selected' : '' ?>>
+                                        Novidade
+                                    </option>
+
+                                </select>
+
 
                         </div>
 
@@ -147,13 +172,16 @@
                                 Título da publicação <span>*</span>
                             </label>
 
+                            
                             <input
                                 type="text"
                                 class="form-control editor-control"
                                 id="titulo"
-                                maxlength="150"
-                                value="Alimentação saudável"
+                                name="titulo"
+                                maxlength="180"
+                                value="<?= htmlspecialchars($conteudo['titulo'], ENT_QUOTES, 'UTF-8') ?>"
                                 required>
+
 
                         </div>
 
@@ -164,16 +192,19 @@
                                 Resumo da publicação <span>*</span>
                             </label>
 
+                            
                             <textarea
                                 class="form-control editor-control"
                                 id="resumo"
+                                name="descricao"
                                 rows="3"
-                                maxlength="300"
-                                required>Conheça a importância de manter uma alimentação equilibrada e seus benefícios para a saúde.</textarea>
+                                maxlength="255"
+                                required><?= htmlspecialchars($conteudo['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
 
                             <div class="editor-character-counter">
-                                <span id="contadorResumo">0</span>/300 caracteres
+                                <span id="contadorResumo">0</span>/255 caracteres
                             </div>
+
 
                         </div>
 
@@ -204,63 +235,20 @@
                                 Texto completo <span>*</span>
                             </label>
 
-                            <textarea
-                                class="form-control editor-control editor-content-textarea"
-                                id="conteudo"
-                                rows="12"
-                                required>Uma alimentação saudável é fundamental para o bom funcionamento do organismo.
+                            
+                                <textarea
+                                    class="form-control editor-control editor-content-textarea"
+                                    id="conteudo"
+                                    name="texto"
+                                    rows="12"
+                                    required><?= htmlspecialchars($conteudo['texto'], ENT_QUOTES, 'UTF-8') ?>
+                                </textarea>
 
-Ela envolve o consumo equilibrado de diferentes grupos alimentares, incluindo frutas, verduras, legumes, cereais e proteínas.
-
-Manter hábitos alimentares saudáveis contribui para o bem-estar e para uma melhor qualidade de vida.</textarea>
 
                         </div>
 
                     </section>
 
-
-                    <!-- CATEGORIA -->
-
-                    <section class="editor-panel">
-
-                        <div class="editor-panel-heading">
-
-                            <div class="editor-panel-icon">
-                                <i class="bi bi-tags"></i>
-                            </div>
-
-                            <div>
-                                <h2>Classificação</h2>
-                                <p>Organize o conteúdo em uma categoria.</p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="editor-form-group">
-
-                            <label for="categoria_id">
-                                Categoria alimentar
-                            </label>
-
-                            <select class="form-select editor-control" id="categoria_id">
-
-                                <option value="">Selecione uma categoria</option>
-                                <option value="1">Frutas</option>
-                                <option value="2">Verduras e legumes</option>
-                                <option value="3">Cereais</option>
-                                <option value="4">Proteínas</option>
-
-                            </select>
-
-                            <small>
-                                As categorias de demonstração serão substituídas
-                                pelas categorias cadastradas no banco de dados.
-                            </small>
-
-                        </div>
-
-                    </section>
 
                 </div>
 
@@ -289,15 +277,21 @@ Manter hábitos alimentares saudáveis contribui para o bem-estar e para uma mel
 
                         <div class="editor-image-preview" id="previewImagem">
 
-                            <div class="editor-image-placeholder">
+                            <?php if (!empty($conteudo['imagem'])): ?>
 
-                                <i class="bi bi-image"></i>
+    <img
+        src="<?= htmlspecialchars($conteudo['imagem'], ENT_QUOTES, 'UTF-8') ?>"
+        alt="Imagem atual da publicação">
 
-                                <strong>Nenhuma imagem cadastrada</strong>
+<?php else: ?>
 
-                                <span>Selecione uma nova imagem para substituir.</span>
+    <div class="editor-image-placeholder">
+        <i class="bi bi-image"></i>
+        <strong>Nenhuma imagem cadastrada</strong>
+        <span>Selecione uma nova imagem para adicionar.</span>
+    </div>
 
-                            </div>
+<?php endif; ?>
 
                         </div>
 
@@ -313,6 +307,7 @@ Manter hábitos alimentares saudáveis contribui para o bem-estar e para uma mel
                         <input
                             type="file"
                             id="imagem"
+                            name="imagem"
                             class="d-none"
                             accept="image/png,image/jpeg,image/webp">
 
@@ -347,7 +342,11 @@ Manter hábitos alimentares saudáveis contribui para o bem-estar e para uma mel
                                 Status atual
                             </label>
 
-                            <select class="form-select editor-control" id="status">
+                            <select
+                                class="form-select editor-control"
+                                id="status"
+                                name="status"
+                                required>
 
                                 <option value="rascunho">Rascunho</option>
                                 <option value="publicado" selected>Publicado</option>
@@ -390,7 +389,9 @@ Manter hábitos alimentares saudáveis contribui para o bem-estar e para uma mel
 
                         <div class="editor-info-item">
                             <span>ID da publicação</span>
-                            <strong id="identificadorConteudo">1</strong>
+                                <strong id="identificadorConteudo">
+                                    <?= (int) $conteudo['id_conteudo'] ?>
+                                </strong>
                         </div>
 
                         <div class="editor-info-item">
@@ -413,10 +414,6 @@ Manter hábitos alimentares saudáveis contribui para o bem-estar e para uma mel
                     Cancelar
                 </a>
 
-                <button type="reset" class="btn editor-reset-button">
-                    <i class="bi bi-arrow-counterclockwise"></i>
-                    Restaurar exemplo
-                </button>
 
                 <button type="submit" class="btn btn-primary-custom editor-submit-button">
                     <i class="bi bi-check-circle"></i>
@@ -453,14 +450,8 @@ Manter hábitos alimentares saudáveis contribui para o bem-estar e para uma mel
 
 <script>
 
-// Identificação demonstrativa
-const parametros = new URLSearchParams(window.location.search);
-const id = parametros.get('id') || '1';
 
-document.getElementById('identificadorConteudo').textContent = id;
-
-
-// Contador de caracteres
+// CONTADOR DE CARACTERES
 const resumo = document.getElementById('resumo');
 const contador = document.getElementById('contadorResumo');
 
@@ -472,7 +463,7 @@ resumo.addEventListener('input', atualizarContador);
 atualizarContador();
 
 
-// Pré-visualização da imagem
+// PRE-VISUALIZACAO DA IMAGEM
 const campoImagem = document.getElementById('imagem');
 const previewImagem = document.getElementById('previewImagem');
 
@@ -499,7 +490,9 @@ campoImagem.addEventListener('change', function() {
     leitor.onload = function(evento) {
 
         previewImagem.innerHTML = `
-            <img src="${evento.target.result}" alt="Nova imagem selecionada">
+            <img
+                src="${evento.target.result}"
+                alt="Nova imagem selecionada">
         `;
 
     };
@@ -508,17 +501,6 @@ campoImagem.addEventListener('change', function() {
 
 });
 
-
-// Aviso demonstrativo de salvamento
-document.getElementById('formEditarConteudo').addEventListener('submit', function(evento) {
-
-    evento.preventDefault();
-
-    alert(
-        'A interface está funcionando! O salvamento definitivo será implementado na etapa de backend.'
-    );
-
-});
 
 </script>
 
